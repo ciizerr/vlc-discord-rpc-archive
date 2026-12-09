@@ -89,14 +89,33 @@ export interface MediaDetails {
 
 export async function fetchTMDB(endpoint: string) {
   if (!TMDB_API_KEY) throw new Error("TMDB_API_KEY_MISSING");
-  const url = `${TMDB_BASE_URL}${endpoint}${endpoint.includes('?') ? '&' : '?'}api_key=${TMDB_API_KEY}`;
-  const res = await fetch(url, { next: { revalidate: CACHE_TIME } });
-  if (!res.ok) {
-    if (res.status === 401) throw new Error("INVALID_TMDB_KEY");
-    if (res.status === 429) throw new Error("RATE_LIMITED");
-    throw new Error(`TMDB error: ${res.statusText} (${res.status})`);
+
+  const tmdbDomains = [
+    'https://api.themoviedb.org/3',
+    'https://api.tmdb.org/3'
+  ];
+
+  let lastError;
+  for (const baseUrl of tmdbDomains) {
+    try {
+      const url = `${baseUrl}${endpoint}${endpoint.includes('?') ? '&' : '?'}api_key=${TMDB_API_KEY}`;
+      const res = await fetch(url, { next: { revalidate: CACHE_TIME } });
+      if (!res.ok) {
+        if (res.status === 401) throw new Error("INVALID_TMDB_KEY");
+        if (res.status === 429) throw new Error("RATE_LIMITED");
+        throw new Error(`TMDB error: ${res.statusText} (${res.status})`);
+      }
+      return await res.json();
+    } catch (err) {
+      lastError = err;
+      if (err instanceof Error && (err.message === "INVALID_TMDB_KEY" || err.message === "RATE_LIMITED")) {
+        throw err;
+      }
+      console.warn(`TMDB fetch failed for ${baseUrl}, trying fallback...`, err);
+    }
   }
-  return res.json();
+  
+  throw lastError;
 }
 
 export async function fetchTVMaze(endpoint: string) {

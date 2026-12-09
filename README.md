@@ -1,4 +1,4 @@
-# <img src="https://raw.githubusercontent.com/ciizerr/vlc-discord-rpc-archive/main/vlc-discord-site/public/assets/vlc-discord-icon.png" alt="VLC Discord Icon" width="45" height="45"> VLC Discord Rich Presence (Node.js & WindHawk) <img src="https://windhawk.net/logo-white.07a58d8408c12a46b52785c91e5f2e9e.svg" alt="Windhawk Icon" width="45" height="45">
+# <img src="https://raw.githubusercontent.com/ciizerr/vlc-discord-rpc-archive/main/vlc-discord-site/public/assets/vlc-discord-icon.png" alt="VLC Discord Icon" width="45" height="45"> VLC Discord Rich Presence (Node.js & WindHawk) <img src="https://ramensoftware.com/wp-content/uploads/2022/03/windhawk_icon.png" alt="Windhawk Icon" width="45" height="45">
 
 <div align="center">  
     
@@ -21,12 +21,14 @@ Minimalist integration for VLC Media Player to display what you're watching or l
 
 Display rich presence data directly from VLC to your Discord profile.
 
-- **🍿 Multi-Engine Scraper**: Automatically fetches official titles, episode names, ⭐ ratings, genres, and exact runtimes from **TMDB** and **TVMaze**.
-- **🖼️ Cover Art**: Uploads local album art automatically. Fallbacks to searching official databases and the web for a matching poster.
+- **🍿 Multi-Engine Scraper**: Automatically fetches official titles, episode names, ⭐ ratings, genres, and exact runtimes from **TMDB** (with `api.tmdb.org` fallback) and **TVMaze**.
+- **🖼️ Cover Art**: Uploads local album art automatically (`uguu.se` with `tmpfiles.org` fallback). Fallbacks to searching official databases and the web for a matching poster.
 - **🧹 Smart Title Cleaning**: Intelligently strips piracy site URLs, scene releases, and junk tags for clean titles.
 - **🎧 Context-Aware Status**: Switches dynamically between "Listening to...", "Watching TV...", and "Watching Movie...".
 - **📺 Quality Tags**: Displays resolution and format badges like 4K, HDR, or 1080p next to the title.
-- **🔍 "Search This" Button**: One-click search on Google, IMDb, or YouTube directly from your profile.
+- **🔍 Search Button**: One-click search on Google, Bing, IMDb, YouTube, or a custom URL directly from your profile.
+- **🌐 Media Site ("View Details" Button)**: Adds a second Discord button linking directly to the matched movie or TV episode on [vlc-rpc.vercel.app](https://vlc-rpc.vercel.app/), with optional Easter Egg Instagram handle and custom message support.
+- **🖥️ System Tray Icon**: Adds a tray menu while VLC is running to toggle cover art, scrapers, filters, notifications, and more on the fly.
 - **🎨 Themes & Minimal Mode**: Light/Dark mode icons available, plus an option to hide the small play/pause badge.
 
 ---
@@ -55,8 +57,10 @@ For this tool to read data from VLC, you must enable its Web Interface:
 4. Navigate to `Interface` -> `Main interfaces`.
 5. Check the box for **Web**.
 6. Expand `Main interfaces` on the left and click **Lua**.
-7. Set the **Lua HTTP Password** to `1234`.
+7. Set a strong **Lua HTTP Password** of your choice (avoid common defaults like `1234` — the Windhawk mod reads your password automatically from VLC's config; if using the Node.js alternative, put that same password in `config.json`).
 8. **Save** and restart VLC.
+
+> **Optional (recommended on shared/public networks):** By default VLC's HTTP interface listens on all network interfaces (`::`). To restrict it to your PC only, open `%APPDATA%\vlc\vlcrc`, change `#http-host=` to `http-host=127.0.0.1`, save, and restart VLC.
 
 ---
 ## 🦅 Windhawk Mod (Recommended - Windows Only)
